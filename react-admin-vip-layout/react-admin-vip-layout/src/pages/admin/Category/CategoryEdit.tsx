@@ -7,11 +7,13 @@ export default function CategoryEdit() {
   const nav = useNavigate();
   const [cat, setCat] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   // 🔹 Lấy dữ liệu danh mục
   useEffect(() => {
     const fetchCategory = async () => {
+      setLoading(true);
       try {
         const res = await fetch(`${API_BASE_URL}/categories/${id}`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
@@ -21,6 +23,8 @@ export default function CategoryEdit() {
         setCat(data);
       } catch (err: any) {
         setError(err.message);
+      } finally {
+        setLoading(false);
       }
     };
     fetchCategory();
@@ -30,6 +34,7 @@ export default function CategoryEdit() {
   const update = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setSuccess(null);
     setLoading(true);
 
     try {
@@ -43,8 +48,8 @@ export default function CategoryEdit() {
       });
 
       if (!res.ok) throw new Error("Không thể cập nhật danh mục!");
-      alert("✅ Cập nhật danh mục thành công!");
-      nav("/admin/category");
+      setSuccess("💎 Danh mục cập nhật thành công!");
+      setTimeout(() => nav("/admin/category"), 1500);
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -52,33 +57,40 @@ export default function CategoryEdit() {
     }
   };
 
-  if (error) return <p className="text-red-500 text-center mt-4">{error}</p>;
-  if (!cat) return <p className="text-center mt-4">⏳ Đang tải dữ liệu...</p>;
+  if (loading && !cat) return <p className="text-center mt-6 text-gray-300">⏳ Đang tải dữ liệu...</p>;
+  if (error && !cat) return <p className="text-red-500 text-center mt-6">{error}</p>;
 
   return (
-    <div className="max-w-lg mx-auto bg-slate-900 p-6 rounded-xl shadow-lg text-white">
-      <h1 className="text-3xl font-bold mb-6 text-center">✏️ Sửa danh mục</h1>
+    <div className="max-w-lg mx-auto bg-gradient-to-br from-gray-800 via-gray-900 to-black p-8 rounded-2xl shadow-2xl text-white">
+      <h1 className="text-3xl font-extrabold mb-6 text-center tracking-wide text-pink-400">
+        ✨ Tường Luxury - Sửa danh mục
+      </h1>
+
+      {error && <p className="text-red-400 mb-4 text-center">{error}</p>}
+      {success && <p className="text-green-400 mb-4 text-center">{success}</p>}
 
       <form onSubmit={update} className="space-y-5">
         {/* Tên danh mục */}
         <div>
-          <label className="block mb-1">Tên danh mục</label>
+          <label className="block mb-2 font-semibold text-gray-300">Tên danh mục</label>
           <input
             type="text"
-            className="input w-full"
-            value={cat.name || ""}
+            className="input w-full bg-gray-900 border border-gray-700 rounded-xl p-3 focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-all"
+            value={cat?.name || ""}
             onChange={(e) => setCat({ ...cat, name: e.target.value })}
+            placeholder="Ví dụ: Áo sơ mi nam"
             required
           />
         </div>
 
         {/* Mô tả */}
         <div>
-          <label className="block mb-1">Mô tả</label>
+          <label className="block mb-2 font-semibold text-gray-300">Mô tả</label>
           <textarea
-            className="input w-full h-24"
-            value={cat.description || ""}
+            className="input w-full h-28 bg-gray-900 border border-gray-700 rounded-xl p-3 focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition-all resize-none"
+            value={cat?.description || ""}
             onChange={(e) => setCat({ ...cat, description: e.target.value })}
+            placeholder="Nhập mô tả danh mục, ví dụ: Áo sơ mi cao cấp cho nam"
           />
         </div>
 
@@ -86,7 +98,7 @@ export default function CategoryEdit() {
         <button
           type="submit"
           disabled={loading}
-          className="btn btn-primary w-full hover:scale-105 transition-transform duration-150 disabled:opacity-70"
+          className="btn w-full bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-150 disabled:opacity-70"
         >
           {loading ? "⏳ Đang cập nhật..." : "💾 Lưu thay đổi"}
         </button>

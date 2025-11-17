@@ -5,6 +5,7 @@ import Header from "../../components/cilent/Header";
 import Footer from "../../components/cilent/Footer";
 import { API_BASE_URL } from "../../config/api";
 import { useNavigate } from "react-router-dom";
+
 interface Product {
   id: number;
   name: string;
@@ -34,26 +35,23 @@ const CartPage: React.FC = () => {
   const token = localStorage.getItem("token");
   const userId = localStorage.getItem("userId");
   const navigate = useNavigate();
-  // 🖼️ Xử lý ảnh
+
   const getImageUrl = (p: Product): string => {
     if (!p.img) return "/no-image.png";
     return p.img.startsWith("http") ? p.img : `http://localhost:8080${p.img}`;
   };
 
-  // ✅ Lấy giỏ hàng theo userId
   const fetchCart = async () => {
     if (!token || !userId) {
       setError("Bạn cần đăng nhập để xem giỏ hàng.");
       setLoading(false);
       return;
     }
-
     try {
       setLoading(true);
       const res = await axios.get(`${API_BASE_URL}/carts/user/${userId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-
       const data: Cart = res.data;
       const fixedItems = (data.items || []).map((i) => ({
         ...i,
@@ -64,7 +62,6 @@ const CartPage: React.FC = () => {
         data.total && data.total > 0
           ? data.total
           : fixedItems.reduce((sum, i) => sum + i.subtotal, 0);
-
       setCart({ ...data, items: fixedItems, total: computedTotal });
       setError(null);
     } catch (err: any) {
@@ -79,19 +76,15 @@ const CartPage: React.FC = () => {
     fetchCart();
   }, []);
 
-  // 🔢 Cập nhật số lượng
   const updateQuantity = async (itemId: number, newQty: number) => {
     if (!token || !cart) return;
     if (newQty < 1) return removeItem(itemId);
-
     try {
       setUpdating(true);
-      // ✅ gửi như Postman (dùng params, không gửi JSON body)
       await axios.put(`${API_BASE_URL}/cart-items/${itemId}`, null, {
         params: { quantity: newQty },
         headers: { Authorization: `Bearer ${token}` },
       });
-
       const updatedItems = cart.items.map((item) =>
         item.id === itemId
           ? { ...item, quantity: newQty, subtotal: newQty * item.product.price }
@@ -107,7 +100,6 @@ const CartPage: React.FC = () => {
     }
   };
 
-  // ❌ Xóa 1 sản phẩm
   const removeItem = async (itemId: number) => {
     if (!token || !cart) return;
     try {
@@ -126,11 +118,9 @@ const CartPage: React.FC = () => {
     }
   };
 
-  // 🧹 Xóa toàn bộ giỏ hàng
   const clearCart = async () => {
     if (!token || !cart) return;
     if (!window.confirm("Bạn có chắc muốn xóa toàn bộ sản phẩm không?")) return;
-
     try {
       setUpdating(true);
       await axios.delete(`${API_BASE_URL}/carts/${cart.id}/clear`, {
@@ -145,58 +135,53 @@ const CartPage: React.FC = () => {
     }
   };
 
-  // 🌀 Loading
   if (loading)
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-500 text-lg">
+      <div className="min-h-screen flex items-center justify-center text-yellow-400 text-lg font-semibold bg-gray-900">
         Đang tải giỏ hàng...
       </div>
     );
 
-  // ❌ Lỗi
   if (error)
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center text-center px-4">
-        <p className="text-red-600 font-medium mb-4">{error}</p>
+      <div className="min-h-screen flex flex-col items-center justify-center text-center px-4 bg-gray-900 text-yellow-400">
+        <p className="font-bold mb-4">{error}</p>
         <a
           href="/client/login"
-          className="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:opacity-90 transition"
+          className="bg-yellow-400 text-gray-900 px-6 py-2 rounded-lg font-semibold hover:opacity-90 transition"
         >
           🔑 Đăng nhập ngay
         </a>
       </div>
     );
 
-  // 🛍️ Giao diện chính
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-slate-50 to-indigo-50">
+    <div className="min-h-screen flex flex-col bg-gray-900">
       <Header />
       <main className="container mx-auto px-6 pt-28 pb-16 flex-grow">
         <motion.h1
           initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl font-bold text-gray-800 mb-8 tracking-tight flex items-center gap-2"
+          className="text-4xl font-extrabold text-yellow-400 mb-8 tracking-tight flex items-center gap-2"
         >
-          🛒 Giỏ hàng của bạn
+          🛒 Giỏ hàng Tường Luxury
         </motion.h1>
 
         {cart.items.length === 0 ? (
-          <div className="text-center text-gray-500 bg-white rounded-2xl p-10 shadow-md">
+          <div className="text-center text-gray-300 bg-gray-800 rounded-2xl p-10 shadow-md border border-yellow-400">
             Giỏ hàng của bạn đang trống. Hãy chọn thêm sản phẩm yêu thích nhé!
           </div>
         ) : (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white rounded-2xl shadow-xl p-6 md:p-8"
+            className="bg-gray-800 rounded-2xl shadow-xl p-6 md:p-8 border border-yellow-400"
           >
             <div className="flex justify-between mb-4">
-              <p className="text-sm text-gray-500">
-                {updating ? "⏳ Đang cập nhật..." : ""}
-              </p>
+              <p className="text-sm text-gray-400">{updating ? "⏳ Đang cập nhật..." : ""}</p>
               <button
                 onClick={clearCart}
-                className="flex items-center gap-2 text-gray-600 hover:text-red-500 transition"
+                className="flex items-center gap-2 text-gray-300 hover:text-red-500 transition"
               >
                 🗑️ Xóa toàn bộ
               </button>
@@ -205,7 +190,7 @@ const CartPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="min-w-full border-collapse">
                 <thead>
-                  <tr className="bg-gradient-to-r from-pink-500 to-indigo-500 text-white">
+                  <tr className="bg-gradient-to-r from-yellow-400 via-pink-500 to-indigo-500 text-gray-900">
                     <th className="p-3 text-left rounded-tl-lg">Sản phẩm</th>
                     <th className="p-3 text-center">Giá</th>
                     <th className="p-3 text-center">Số lượng</th>
@@ -215,10 +200,7 @@ const CartPage: React.FC = () => {
                 </thead>
                 <tbody>
                   {cart.items.map((item) => (
-                    <tr
-                      key={item.id}
-                      className="border-b hover:bg-slate-50 transition"
-                    >
+                    <tr key={item.id} className="border-b border-gray-700 hover:bg-gray-700 transition">
                       <td className="p-3 flex items-center gap-4">
                         <img
                           src={getImageUrl(item.product)}
@@ -226,38 +208,30 @@ const CartPage: React.FC = () => {
                           className="w-20 h-20 object-cover rounded-lg border shadow-sm"
                         />
                         <div>
-                          <p className="font-semibold text-gray-800">
-                            {item.product.name}
-                          </p>
+                          <p className="font-semibold text-yellow-400">{item.product.name}</p>
                         </div>
                       </td>
-                      <td className="text-center text-gray-700 font-medium">
+                      <td className="text-center text-gray-300 font-medium">
                         {item.product.price.toLocaleString("vi-VN")} ₫
                       </td>
                       <td className="text-center">
                         <div className="flex justify-center items-center gap-2">
                           <button
-                            onClick={() =>
-                              updateQuantity(item.id, item.quantity - 1)
-                            }
-                            className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
+                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                            className="px-2 py-1 bg-gray-700 rounded-full shadow hover:bg-gray-600"
                           >
                             -
                           </button>
-                          <span className="font-medium text-gray-800">
-                            {item.quantity}
-                          </span>
+                          <span className="font-medium text-gray-300">{item.quantity}</span>
                           <button
-                            onClick={() =>
-                              updateQuantity(item.id, item.quantity + 1)
-                            }
-                            className="px-2 py-1 bg-gray-200 rounded hover:bg-gray-300"
+                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                            className="px-2 py-1 bg-gray-700 rounded-full shadow hover:bg-gray-600"
                           >
                             +
                           </button>
                         </div>
                       </td>
-                      <td className="text-center font-semibold text-pink-600">
+                      <td className="text-center font-semibold text-yellow-400">
                         {item.subtotal.toLocaleString("vi-VN")} ₫
                       </td>
                       <td className="text-center">
@@ -274,21 +248,16 @@ const CartPage: React.FC = () => {
               </table>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-between items-center mt-10 gap-4 border-t pt-6">
-              <div className="text-gray-500 text-sm italic">
-                * Giá đã bao gồm thuế VAT
-              </div>
-
+            <div className="flex flex-col md:flex-row justify-between items-center mt-10 gap-4 border-t border-gray-700 pt-6">
+              <div className="text-gray-400 text-sm italic">* Giá đã bao gồm thuế VAT</div>
               <div className="text-right">
-                <p className="text-gray-600">Tổng cộng:</p>
-                <p className="text-4xl font-extrabold text-indigo-600 drop-shadow-sm">
+                <p className="text-gray-300">Tổng cộng:</p>
+                <p className="text-4xl font-extrabold text-yellow-400 drop-shadow-lg">
                   {cart.total.toLocaleString("vi-VN")} ₫
                 </p>
                 <button
-                  onClick={() =>
-                    navigate("/client/checkout", { state: { cart } })
-                  }
-                  className="mt-5 bg-gradient-to-r from-indigo-600 to-pink-500 text-white px-10 py-3 rounded-xl font-semibold hover:opacity-90 transition transform hover:scale-[1.02]"
+                  onClick={() => navigate("/client/checkout", { state: { cart } })}
+                  className="mt-5 bg-gradient-to-r from-yellow-400 to-pink-500 text-gray-900 px-10 py-3 rounded-xl font-semibold hover:opacity-90 transition transform hover:scale-[1.03]"
                 >
                   Thanh toán ngay 💳
                 </button>

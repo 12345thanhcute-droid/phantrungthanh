@@ -5,7 +5,7 @@ import { useParams, Link } from "react-router-dom";
 import Header from "../../components/cilent/Header";
 import Footer from "../../components/cilent/Footer";
 import { API_BASE_URL } from "../../config/api";
-import { CreditCard, MapPin, Package, Check } from "lucide-react";
+import { CreditCard, MapPin, Package } from "lucide-react";
 
 interface Product {
   id: number;
@@ -105,14 +105,14 @@ const OrderDetailPage: React.FC = () => {
   const pay = order.payment || {};
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-slate-50 to-indigo-50">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-indigo-50 via-white to-pink-50">
       <Header />
       <main className="container mx-auto px-6 pt-28 pb-16 flex-grow">
         <motion.div
           initial={{ opacity: 0, y: -15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
-          className="bg-white rounded-2xl shadow-2xl p-8"
+          className="bg-white/80 backdrop-blur-lg rounded-3xl shadow-2xl p-8 border border-white/30"
         >
           <h1 className="text-3xl font-bold text-gray-800 mb-6 flex items-center gap-2">
             <Package className="text-indigo-600" /> Đơn hàng #{order.id}
@@ -120,31 +120,29 @@ const OrderDetailPage: React.FC = () => {
 
           <div className="grid md:grid-cols-2 gap-8">
             {/* 🔹 Thanh toán */}
-            <div className="bg-indigo-50 rounded-xl p-5">
+            <div className="bg-gradient-to-r from-indigo-200 via-indigo-100 to-white rounded-xl p-5 shadow-md hover:scale-105 transition-transform">
               <div className="flex items-center gap-2 mb-2">
-                <CreditCard className="text-indigo-600" />{" "}
+                <CreditCard className="text-indigo-600" />
                 <h2 className="font-semibold text-gray-800">
                   Phương thức thanh toán
                 </h2>
               </div>
-              <p className="text-gray-700">
-                {pay.paymentMethod || "Không rõ phương thức"}
-              </p>
-              <p
-                className={`text-sm mt-1 ${
+              <p className="text-gray-700">{pay.paymentMethod || "Không rõ phương thức"}</p>
+              <span
+                className={`inline-block mt-2 px-3 py-1 rounded-full text-sm font-semibold ${
                   pay.status === "SUCCESS"
-                    ? "text-green-600"
+                    ? "bg-green-200 text-green-800"
                     : pay.status === "PENDING"
-                    ? "text-yellow-600"
-                    : "text-gray-600"
+                    ? "bg-yellow-200 text-yellow-800"
+                    : "bg-gray-200 text-gray-700"
                 }`}
               >
-                Trạng thái: {pay.status || "Chưa cập nhật"}
-              </p>
+                {pay.status || "Chưa cập nhật"}
+              </span>
             </div>
 
             {/* 🔹 Địa chỉ */}
-            <div className="bg-pink-50 rounded-xl p-5">
+            <div className="bg-gradient-to-r from-pink-100 via-pink-50 to-white rounded-xl p-5 shadow-md hover:scale-105 transition-transform">
               <div className="flex items-center gap-2 mb-3">
                 <MapPin className="text-pink-500" />
                 <h2 className="font-semibold text-pink-600 text-lg tracking-wide">
@@ -172,9 +170,7 @@ const OrderDetailPage: React.FC = () => {
                   </p>
                 </>
               ) : (
-                <p className="text-gray-500 italic">
-                  Không có thông tin giao hàng.
-                </p>
+                <p className="text-gray-500 italic">Không có thông tin giao hàng.</p>
               )}
             </div>
           </div>
@@ -187,7 +183,7 @@ const OrderDetailPage: React.FC = () => {
             {order.items?.map((i) => (
               <div
                 key={i.id}
-                className="flex items-center justify-between py-4 hover:bg-slate-50 rounded-lg px-2"
+                className="flex items-center justify-between py-4 rounded-lg px-2 hover:bg-white/50 transition-all duration-200 shadow-sm"
               >
                 <div className="flex items-center gap-4">
                   <img
@@ -196,18 +192,13 @@ const OrderDetailPage: React.FC = () => {
                     className="w-16 h-16 rounded-lg object-cover border"
                   />
                   <div>
-                    <p className="font-semibold text-gray-800">
-                      {i.product?.name}
-                    </p>
+                    <p className="font-semibold text-gray-800">{i.product?.name}</p>
                     <p className="text-gray-500 text-sm">
-                      {i.quantity} ×{" "}
-                      {(i.product?.price ?? 0).toLocaleString("vi-VN")} ₫
+                      {i.quantity} × {(i.product?.price ?? 0).toLocaleString("vi-VN")} ₫
                     </p>
                   </div>
                 </div>
-                <p className="font-bold text-indigo-600">
-                  {(i.subtotal ?? 0).toLocaleString("vi-VN")} ₫
-                </p>
+                <p className="font-bold text-indigo-600">{(i.subtotal ?? 0).toLocaleString("vi-VN")} ₫</p>
               </div>
             ))}
           </div>
@@ -216,7 +207,7 @@ const OrderDetailPage: React.FC = () => {
           <div className="flex justify-end mt-8">
             <div className="text-right">
               <p className="text-gray-500">Tổng cộng</p>
-              <p className="text-3xl font-extrabold text-indigo-600">
+              <p className="text-3xl font-extrabold text-indigo-600 drop-shadow-lg">
                 {(order.total ?? 0).toLocaleString("vi-VN")} ₫
               </p>
             </div>
@@ -225,7 +216,7 @@ const OrderDetailPage: React.FC = () => {
           <div className="mt-8 text-right">
             <Link
               to="/client/orders"
-              className="text-indigo-600 hover:text-pink-500 transition font-medium"
+              className="text-indigo-600 hover:text-pink-500 font-medium transition-colors"
             >
               ← Quay lại danh sách đơn hàng
             </Link>

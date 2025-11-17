@@ -36,19 +36,23 @@ export default function CategoryAdd() {
   };
 
   return (
-    <div className="max-w-lg mx-auto bg-slate-900 p-6 rounded-xl shadow-lg text-white">
-      <h1 className="text-3xl font-bold mb-6 text-center">➕ Thêm danh mục mới</h1>
+    <div className="max-w-lg mx-auto mt-10 bg-gray-900 text-white p-8 rounded-3xl shadow-2xl">
+      <h1 className="text-3xl font-extrabold mb-6 text-center text-pink-400">
+        ➕ Thêm danh mục mới
+      </h1>
 
-      {error && <p className="text-red-500 text-center mb-4">{error}</p>}
+      {error && (
+        <p className="text-red-500 text-center mb-4 font-medium">{error}</p>
+      )}
 
       <form onSubmit={submit} className="space-y-5">
         {/* Tên danh mục */}
         <div>
-          <label className="block mb-1">Tên danh mục</label>
+          <label className="block mb-1 font-semibold">Tên danh mục</label>
           <input
             type="text"
             placeholder="Nhập tên danh mục"
-            className="input w-full"
+            className="input w-full bg-gray-800 text-white border border-gray-700 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -57,10 +61,10 @@ export default function CategoryAdd() {
 
         {/* Mô tả */}
         <div>
-          <label className="block mb-1">Mô tả</label>
+          <label className="block mb-1 font-semibold">Mô tả</label>
           <textarea
             placeholder="Nhập mô tả danh mục"
-            className="input w-full h-24"
+            className="input w-full h-28 bg-gray-800 text-white border border-gray-700 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
@@ -70,7 +74,7 @@ export default function CategoryAdd() {
         <button
           type="submit"
           disabled={loading}
-          className="btn btn-primary w-full hover:scale-105 transition-transform duration-150 disabled:opacity-70"
+          className="btn w-full bg-gradient-to-r from-pink-500 to-indigo-500 text-black font-semibold py-3 rounded-xl hover:scale-105 transition-transform duration-150 disabled:opacity-70"
         >
           {loading ? "⏳ Đang lưu..." : "💾 Lưu danh mục"}
         </button>

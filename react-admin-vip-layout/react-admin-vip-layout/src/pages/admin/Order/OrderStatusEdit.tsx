@@ -36,15 +36,15 @@ const OrderStatusEdit: React.FC = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-slate-900 text-white p-6 rounded-lg shadow-lg mt-10">
-      <h1 className="text-2xl font-bold mb-4 text-center">
+    <div className="max-w-md mx-auto bg-gradient-to-br from-gray-900 via-gray-800 to-gray-950 text-white p-6 rounded-2xl shadow-2xl mt-10">
+      <h1 className="text-3xl font-extrabold mb-6 text-center text-pink-400">
         ✏️ Cập nhật trạng thái đơn hàng #{id}
       </h1>
-      {error && <p className="text-red-500 mb-3">{error}</p>}
+      {error && <p className="text-red-500 mb-4 text-center">{error}</p>}
 
       <form onSubmit={submit} className="space-y-5">
         <select
-          className="w-full p-2 rounded bg-slate-800 text-white border border-slate-600"
+          className="w-full p-3 rounded-xl bg-gray-800 text-white border border-gray-600 text-lg font-medium hover:border-pink-400 transition"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
         >
@@ -54,16 +54,17 @@ const OrderStatusEdit: React.FC = () => {
           <option value="DELIVERED">DELIVERED</option>
           <option value="CANCELLED">CANCELLED</option>
         </select>
-        <div className="flex gap-3">
+
+        <div className="flex gap-4">
           <Link
             to={`/admin/orders/${id}`}
-            className="flex-1 bg-gray-700 hover:bg-gray-600 py-2 rounded text-center"
+            className="flex-1 bg-gray-700 hover:bg-gray-600 py-3 rounded-xl text-center font-semibold transition"
           >
             ← Quay lại
           </Link>
           <button
             type="submit"
-            className="flex-1 bg-indigo-600 hover:bg-indigo-700 py-2 rounded"
+            className="flex-1 bg-pink-500 hover:bg-pink-600 py-3 rounded-xl text-white font-bold shadow-lg transition-transform hover:scale-105"
           >
             💾 Lưu
           </button>

@@ -27,90 +27,134 @@ export default function BannerList() {
     fetchBanners();
   }, []);
 
-  if (loading) return <p>⏳ Đang tải...</p>;
-  if (error) return <p className="text-red-500">{error}</p>;
+  if (loading)
+    return (
+      <p className="text-pink-400 text-center mt-6">
+        ⏳ Đang tải banner...
+      </p>
+    );
+
+  if (error)
+    return <p className="text-pink-600 text-center mt-6">{error}</p>;
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">🖼️ Danh sách Banner</h1>
-        <Link to="/admin/banners/add" className="btn btn-primary">
+    <div className="max-w-6xl mx-auto mt-10 bg-pink-100 p-6 rounded-3xl shadow-xl text-pink-700 border border-pink-300">
+      {/* Header */}
+      <div className="flex justify-between items-center mb-8">
+        <h1 className="text-3xl font-extrabold text-pink-700">
+          🖼️ Danh sách Banner
+        </h1>
+
+        <Link
+          to="/admin/banners/add"
+          className="px-5 py-2 bg-pink-500 hover:bg-pink-400 rounded-xl font-bold text-white hover:scale-105 transition shadow"
+        >
           ➕ Thêm Banner
         </Link>
       </div>
 
-      <table className="w-full border border-slate-700 text-center">
-        <thead className="bg-slate-800 text-slate-200">
-          <tr>
-            <th className="border p-2">ID</th>
-            <th className="border p-2">Ảnh</th>
-            <th className="border p-2">Tiêu đề</th>
-            <th className="border p-2">Liên kết</th>
-            <th className="border p-2">Trạng thái</th>
-            <th className="border p-2">Hành động</th>
-          </tr>
-        </thead>
-        <tbody>
-          {banners.map((b) => (
-            <tr key={b.id} className="hover:bg-slate-700 transition">
-              <td className="border p-2">{b.id}</td>
-              <td className="border p-2">
-                <img
-                  src={
-                    b.imageUrl
-                      ? `http://localhost:8080${b.imageUrl}`
-                      : "/no-image.png"
-                  }
-                  alt={b.title}
-                  className="w-24 h-24 object-cover rounded-md mx-auto"
-                />
-              </td>
-              <td className="border p-2">{b.title}</td>
-              <td className="border p-2">
-                {b.link ? (
-                  <a href={b.link} className="text-blue-400">
-                    {b.link}
-                  </a>
-                ) : (
-                  "—"
-                )}
-              </td>
-              <td className="border p-2">
-                {b.active ? "✅ Hiển thị" : "🚫 Ẩn"}
-              </td>
-              <td className="border p-2 space-x-2">
-                <Link to={`/admin/banners/${b.id}`} className="btn btn-sm">
-                  👁️ Xem
-                </Link>
-                <Link
-                  to={`/admin/banners/${b.id}/edit`}
-                  className="btn btn-sm btn-secondary"
-                >
-                  ✏️ Sửa
-                </Link>
-                <button
-                  onClick={async () => {
-                    if (confirm(`Xóa banner "${b.title}"?`)) {
-                      await fetch(`${API_BASE_URL}/banners/${b.id}`, {
-                        method: "DELETE",
-                        headers: {
-                          Authorization: `Bearer ${localStorage.getItem(
-                            "token"
-                          )}`,
-                        },
-                      });
-                      fetchBanners();
-                    }
-                  }}
-                  className="btn btn-sm btn-danger"
-                >
-                  🗑️ Xóa
-                </button>
-              </td>
+      {/* Table */}
+      <div className="overflow-x-auto">
+        <table className="min-w-full text-center border-collapse">
+          <thead className="bg-pink-200 text-pink-700">
+            <tr>
+              <th className="p-3 border border-pink-300">ID</th>
+              <th className="p-3 border border-pink-300">Ảnh</th>
+              <th className="p-3 border border-pink-300">Tiêu đề</th>
+              <th className="p-3 border border-pink-300">Liên kết</th>
+              <th className="p-3 border border-pink-300">Trạng thái</th>
+              <th className="p-3 border border-pink-300">Hành động</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {banners.map((b) => (
+              <tr
+                key={b.id}
+                className="hover:bg-pink-200 transition even:bg-pink-50"
+              >
+                {/* ID */}
+                <td className="p-3 border border-pink-300">{b.id}</td>
+
+                {/* Image */}
+                <td className="p-3 border border-pink-300">
+                  <img
+                    src={
+                      b.imageUrl
+                        ? `http://localhost:8080${b.imageUrl}`
+                        : "/no-image.png"
+                    }
+                    alt={b.title}
+                    className="w-24 h-24 object-cover rounded-xl mx-auto shadow border-2 border-pink-500"
+                  />
+                </td>
+
+                {/* Title */}
+                <td className="p-3 border border-pink-300 font-semibold text-pink-700">
+                  {b.title}
+                </td>
+
+                {/* Link */}
+                <td className="p-3 border border-pink-300">
+                  {b.link ? (
+                    <a
+                      href={b.link}
+                      className="text-pink-600 hover:underline"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {b.link}
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                </td>
+
+                {/* Active */}
+                <td className="p-3 border border-pink-300">
+                  {b.active ? "✅ Hiển thị" : "🚫 Ẩn"}
+                </td>
+
+                {/* Actions */}
+                <td className="p-3 border border-pink-300 flex justify-center gap-2 flex-wrap">
+                  <Link
+                    to={`/admin/banners/${b.id}`}
+                    className="px-3 py-1 bg-pink-500 text-white rounded-lg hover:bg-pink-400 font-medium transition shadow"
+                  >
+                    👁️ Xem
+                  </Link>
+
+                  <Link
+                    to={`/admin/banners/${b.id}/edit`}
+                    className="px-3 py-1 bg-pink-300 text-pink-800 rounded-lg font-medium hover:bg-pink-200 transition shadow"
+                  >
+                    ✏️ Sửa
+                  </Link>
+
+                  <button
+                    onClick={async () => {
+                      if (confirm(`Xóa banner "${b.title}"?`)) {
+                        await fetch(`${API_BASE_URL}/banners/${b.id}`, {
+                          method: "DELETE",
+                          headers: {
+                            Authorization: `Bearer ${localStorage.getItem(
+                              "token"
+                            )}`,
+                          },
+                        });
+                        fetchBanners();
+                      }
+                    }}
+                    className="px-3 py-1 bg-pink-600 text-white rounded-lg hover:bg-pink-500 font-medium transition shadow"
+                  >
+                    🗑️ Xóa
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

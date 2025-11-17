@@ -23,62 +23,67 @@ export default function ProductDetail() {
     fetchProduct();
   }, [id]);
 
-  if (error) return <p className="text-red-500 text-center mt-4">{error}</p>;
-  if (!p) return <p className="text-center mt-4">⏳ Đang tải sản phẩm...</p>;
+  if (error)
+    return <p className="text-red-500 text-center mt-6">{error}</p>;
+  if (!p)
+    return <p className="text-gray-400 text-center mt-6">⏳ Đang tải sản phẩm...</p>;
 
   return (
-    <div className="max-w-2xl mx-auto text-white">
-      <h1 className="text-3xl font-bold mb-6 text-center">📦 Chi tiết sản phẩm</h1>
+    <div className="max-w-3xl mx-auto mt-10 text-white">
+      <h1 className="text-4xl font-extrabold mb-8 text-center text-pink-400">
+        📦 Chi tiết sản phẩm - Tường Luxury
+      </h1>
 
-      <div className="bg-slate-800 p-6 rounded-xl shadow-lg">
+      <div className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-950 p-6 rounded-2xl shadow-2xl">
         {/* Hình ảnh sản phẩm */}
-        <div className="flex justify-center mb-4">
-          <img
-            src={
-              p.img
-                ? `http://localhost:8080${p.img}`
-                : "/no-image.png"
-            }
-            alt={p.name}
-            className="w-60 h-60 object-cover rounded-lg border border-slate-600 shadow-md"
-          />
+        <div className="flex justify-center mb-6">
+          <div className="w-64 h-64 rounded-xl overflow-hidden border-2 border-pink-400 shadow-lg bg-gray-800 flex items-center justify-center">
+            <img
+              src={p.img ? `http://localhost:8080${p.img}` : "/no-image.png"}
+              alt={p.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         {/* Thông tin sản phẩm */}
-        <div className="space-y-2 text-slate-200">
+        <div className="space-y-3 text-gray-200">
           <p>
-            <b className="text-slate-100">Tên sản phẩm:</b> {p.name}
+            <span className="font-semibold text-gray-100">Tên sản phẩm:</span>{" "}
+            {p.name}
           </p>
           <p>
-            <b className="text-slate-100">Giá:</b>{" "}
-            <span className="text-green-400 font-semibold">
+            <span className="font-semibold text-gray-100">Giá:</span>{" "}
+            <span className="text-green-400 font-bold text-lg">
               {p.price.toLocaleString()} ₫
             </span>
           </p>
           <p>
-            <b className="text-slate-100">Số lượng:</b> {p.quantity}
+            <span className="font-semibold text-gray-100">Số lượng:</span>{" "}
+            {p.quantity}
           </p>
           <p>
-            <b className="text-slate-100">Danh mục:</b> {p.category?.name || "Không có"}
+            <span className="font-semibold text-gray-100">Danh mục:</span>{" "}
+            {p.category?.name || "Không có"}
           </p>
           <p>
-            <b className="text-slate-100">Mô tả:</b>{" "}
+            <span className="font-semibold text-gray-100">Mô tả:</span>{" "}
             {p.description || "Không có mô tả"}
           </p>
         </div>
       </div>
 
       {/* Nút điều hướng */}
-      <div className="mt-6 flex justify-center gap-4">
+      <div className="mt-8 flex justify-center gap-6">
         <Link
           to="/admin/products"
-          className="btn btn-secondary hover:scale-105 transition-transform duration-150"
+          className="px-6 py-3 bg-gray-700 hover:bg-gray-600 rounded-2xl transition-transform hover:scale-105 font-semibold"
         >
           ← Quay lại
         </Link>
         <Link
           to={`/admin/products/${p.id}/edit`}
-          className="btn btn-primary hover:scale-105 transition-transform duration-150"
+          className="px-6 py-3 bg-pink-500 hover:bg-pink-600 rounded-2xl transition-transform hover:scale-105 font-semibold"
         >
           ✏️ Sửa sản phẩm
         </Link>

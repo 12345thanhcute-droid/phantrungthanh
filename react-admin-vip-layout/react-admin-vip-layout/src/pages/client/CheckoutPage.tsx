@@ -50,7 +50,6 @@ const CheckoutPage: React.FC = () => {
   const token = localStorage.getItem("token");
   const userId = localStorage.getItem("userId");
 
-  // ✅ Fetch cart nếu chưa có
   useEffect(() => {
     if (!token || !userId) {
       alert("Bạn cần đăng nhập để thanh toán!");
@@ -76,46 +75,35 @@ const CheckoutPage: React.FC = () => {
     }
   }, [token, userId]);
 
-  // ✅ Cập nhật địa chỉ
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setAddress({ ...address, [e.target.name]: e.target.value });
   };
 
-  // ✅ Thay đổi số lượng sản phẩm trong checkout
   const handleQuantityChange = (itemId: number, newQty: number) => {
     if (!cart) return;
     const updatedItems = cart.items.map((it) =>
       it.id === itemId
-        ? {
-            ...it,
-            quantity: newQty,
-            subtotal: newQty * it.product.price,
-          }
+        ? { ...it, quantity: newQty, subtotal: newQty * it.product.price }
         : it
     );
     const newTotal = updatedItems.reduce((sum, it) => sum + it.subtotal, 0);
     setCart({ ...cart, items: updatedItems, total: newTotal });
   };
 
-  // ✅ Trừ tồn kho sản phẩm sau khi đặt hàng thành công
   const reduceStock = async (productId: number, quantity: number) => {
     try {
       await axios.put(
         `${API_BASE_URL}/products/${productId}/update-stock`,
         {},
-        {
-          params: { quantity },
-          headers: { Authorization: `Bearer ${token}` },
-        }
+        { params: { quantity }, headers: { Authorization: `Bearer ${token}` } }
       );
     } catch (err) {
       console.error("⚠️ Không thể trừ tồn kho cho sản phẩm ID:", productId, err);
     }
   };
 
-  // ✅ Thanh toán
   const handleCheckout = async () => {
     if (!userId || !token) return;
     if (!address.fullName || !address.phone || !address.addressLine) {
@@ -125,7 +113,7 @@ const CheckoutPage: React.FC = () => {
 
     try {
       if (buyNow && flashProduct) {
-        const res = await axios.post(
+        await axios.post(
           `${API_BASE_URL}/orders/buy-now`,
           { ...address, isDefault: true },
           {
@@ -140,13 +128,11 @@ const CheckoutPage: React.FC = () => {
           }
         );
 
-        // ✅ Trừ tồn kho cho sản phẩm mua ngay
         await reduceStock(flashProduct.id, 1);
-
         alert("✅ Đặt hàng thành công!");
         navigate("/client/orders");
       } else if (cart) {
-        const res = await axios.post(
+        await axios.post(
           `${API_BASE_URL}/orders/checkout`,
           { ...address, isDefault: true },
           {
@@ -159,7 +145,6 @@ const CheckoutPage: React.FC = () => {
           }
         );
 
-        // ✅ Trừ tồn kho từng sản phẩm
         for (const item of cart.items) {
           await reduceStock(item.product.id, item.quantity);
         }
@@ -188,12 +173,12 @@ const CheckoutPage: React.FC = () => {
     );
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-slate-50 to-indigo-50">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-purple-50 via-pink-50 to-yellow-50">
       <Header />
       <main className="container mx-auto px-6 pt-28 pb-16 flex flex-col md:flex-row gap-8">
         {/* 🏠 Địa chỉ */}
-        <div className="flex-1 bg-white p-6 rounded-2xl shadow-md">
-          <h2 className="text-2xl font-bold mb-6 text-gray-800">
+        <div className="flex-1 bg-white p-8 rounded-3xl shadow-xl">
+          <h2 className="text-2xl font-extrabold mb-6 text-gray-800">
             🏠 Địa chỉ giao hàng
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -204,7 +189,7 @@ const CheckoutPage: React.FC = () => {
                   name={key}
                   placeholder="Ghi chú (tuỳ chọn)"
                   onChange={handleInputChange}
-                  className="border p-3 rounded-lg col-span-2"
+                  className="border p-3 rounded-xl col-span-2 shadow-sm focus:ring-2 focus:ring-purple-400 transition"
                 />
               ) : (
                 <input
@@ -212,19 +197,19 @@ const CheckoutPage: React.FC = () => {
                   name={key}
                   placeholder={key}
                   onChange={handleInputChange}
-                  className="border p-3 rounded-lg"
+                  className="border p-3 rounded-xl shadow-sm focus:ring-2 focus:ring-purple-400 transition"
                 />
               )
             )}
           </div>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4 text-gray-800">
+          <h2 className="text-2xl font-extrabold mt-8 mb-4 text-gray-800">
             💳 Phương thức thanh toán
           </h2>
           <select
             value={paymentMethod}
             onChange={(e) => setPaymentMethod(e.target.value)}
-            className="border p-3 rounded-lg w-full"
+            className="border p-3 rounded-xl w-full shadow-sm focus:ring-2 focus:ring-purple-400 transition"
           >
             <option value="COD">Thanh toán khi nhận hàng (COD)</option>
             <option value="MOMO">Momo</option>
@@ -234,9 +219,9 @@ const CheckoutPage: React.FC = () => {
         </div>
 
         {/* 🛍️ Đơn hàng */}
-        <div className="w-full md:w-[40%] bg-white p-6 rounded-2xl shadow-md">
-          <h2 className="text-2xl font-bold mb-4 text-gray-800">🛍️ Đơn hàng</h2>
-          <div className="space-y-3 max-h-[400px] overflow-y-auto">
+        <div className="w-full md:w-[40%] bg-white p-8 rounded-3xl shadow-xl">
+          <h2 className="text-2xl font-extrabold mb-6 text-gray-800">🛍️ Đơn hàng</h2>
+          <div className="space-y-4 max-h-[450px] overflow-y-auto">
             {buyNow && flashProduct ? (
               <div className="flex justify-between items-center border-b pb-3 gap-4">
                 <div className="flex items-center gap-3">
@@ -247,25 +232,25 @@ const CheckoutPage: React.FC = () => {
                         : `http://localhost:8080${flashProduct.img}`
                     }
                     alt={flashProduct.name}
-                    className="w-14 h-14 object-cover rounded-md border"
+                    className="w-16 h-16 object-cover rounded-xl border transform transition-transform duration-300 hover:scale-105"
                   />
                   <div>
-                    <p className="text-gray-800 font-medium">
+                    <p className="text-gray-800 font-semibold">
                       {flashProduct.name}
                     </p>
                     <p className="text-gray-500 text-sm">
                       x1 ×{" "}
-                      {(
-                        flashProduct.discountPrice ?? flashProduct.price
-                      ).toLocaleString("vi-VN")}{" "}
+                      {(flashProduct.discountPrice ?? flashProduct.price).toLocaleString(
+                        "vi-VN"
+                      )}{" "}
                       ₫
                     </p>
                   </div>
                 </div>
-                <p className="font-semibold text-pink-600">
-                  {(
-                    flashProduct.discountPrice ?? flashProduct.price
-                  ).toLocaleString("vi-VN")}{" "}
+                <p className="font-bold text-pink-600">
+                  {(flashProduct.discountPrice ?? flashProduct.price).toLocaleString(
+                    "vi-VN"
+                  )}{" "}
                   ₫
                 </p>
               </div>
@@ -283,15 +268,14 @@ const CheckoutPage: React.FC = () => {
                           : `http://localhost:8080${item.product.img}`
                       }
                       alt={item.product.name}
-                      className="w-14 h-14 object-cover rounded-md border"
+                      className="w-16 h-16 object-cover rounded-xl border transform transition-transform duration-300 hover:scale-105"
                     />
                     <div>
-                      <p className="text-gray-800 font-medium">
+                      <p className="text-gray-800 font-semibold">
                         {item.product.name}
                       </p>
                       <p className="text-gray-500 text-sm">
-                        Giá:{" "}
-                        {item.product.price.toLocaleString("vi-VN")} ₫
+                        Giá: {item.product.price.toLocaleString("vi-VN")} ₫
                       </p>
                     </div>
                   </div>
@@ -303,9 +287,9 @@ const CheckoutPage: React.FC = () => {
                       onChange={(e) =>
                         handleQuantityChange(item.id, Number(e.target.value))
                       }
-                      className="w-16 text-center border rounded"
+                      className="w-16 text-center border rounded-xl shadow-sm"
                     />
-                    <p className="text-pink-600 font-semibold mt-1">
+                    <p className="text-pink-600 font-bold mt-1">
                       {item.subtotal.toLocaleString("vi-VN")} ₫
                     </p>
                   </div>
@@ -319,9 +303,9 @@ const CheckoutPage: React.FC = () => {
               <span>Tổng cộng:</span>
               <span className="text-pink-600">
                 {buyNow
-                  ? (
-                      flashProduct.discountPrice ?? flashProduct.price
-                    ).toLocaleString("vi-VN")
+                  ? (flashProduct.discountPrice ?? flashProduct.price).toLocaleString(
+                      "vi-VN"
+                    )
                   : cart?.total.toLocaleString("vi-VN")}{" "}
                 ₫
               </span>
@@ -330,14 +314,14 @@ const CheckoutPage: React.FC = () => {
 
           <button
             onClick={handleCheckout}
-            className="mt-6 w-full bg-gradient-to-r from-indigo-600 to-pink-500 text-white py-3 rounded-xl font-semibold hover:opacity-90 transition"
+            className="mt-6 w-full bg-gradient-to-r from-purple-600 via-pink-500 to-yellow-400 text-white py-3 rounded-2xl font-bold shadow-lg hover:opacity-90 transition"
           >
             🛒 Đặt hàng ngay
           </button>
 
           <button
             onClick={() => navigate("/client/cart")}
-            className="mt-3 w-full border-2 border-indigo-500 text-indigo-600 py-3 rounded-xl font-semibold hover:bg-indigo-50 transition"
+            className="mt-3 w-full border-2 border-purple-600 text-purple-600 py-3 rounded-2xl font-bold hover:bg-purple-50 transition"
           >
             ← Quay lại giỏ hàng
           </button>

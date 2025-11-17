@@ -42,19 +42,10 @@ const FlashSaleDetailClient: React.FC = () => {
     if (!id) return;
     (async () => {
       try {
-        const saleRes = await axios.get(`${API_BASE_URL}/flash-sales/${id}`, {
-          withCredentials: false,
-          headers: { Authorization: undefined },
-        });
+        const saleRes = await axios.get(`${API_BASE_URL}/flash-sales/${id}`);
         setFlashSale(saleRes.data);
 
-        const itemRes = await axios.get(
-          `${API_BASE_URL}/flash-sales/${id}/items`,
-          {
-            withCredentials: false,
-            headers: { Authorization: undefined },
-          }
-        );
+        const itemRes = await axios.get(`${API_BASE_URL}/flash-sales/${id}/items`);
         setItems(itemRes.data);
       } catch {
         setError("Không thể tải chi tiết Flash Sale");
@@ -86,7 +77,7 @@ const FlashSaleDetailClient: React.FC = () => {
     );
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-pink-50 via-white to-indigo-50">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-pink-50 via-white to-indigo-50">
       {/* 🧭 Header */}
       <Header />
 
@@ -99,8 +90,8 @@ const FlashSaleDetailClient: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="container mx-auto px-6"
           >
-            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 drop-shadow-md">
-              ⚡ {flashSale.title || flashSale.name}
+            <h1 className="text-4xl md:text-5xl font-extrabold mb-4 drop-shadow-lg">
+              ⚡ Tường Luxury: {flashSale.title || flashSale.name}
             </h1>
             {flashSale.description && (
               <p className="text-white/90 max-w-2xl mx-auto text-lg mb-3">
@@ -131,8 +122,7 @@ const FlashSaleDetailClient: React.FC = () => {
             >
               {items.map((item, i) => {
                 const p = item.product;
-                const finalPrice =
-                  p.price - (p.price * item.discountPercent) / 100;
+                const finalPrice = p.price - (p.price * item.discountPercent) / 100;
                 const imageUrl = p.img
                   ? `http://localhost:8080${p.img}`
                   : "/no-image.png";
@@ -144,9 +134,8 @@ const FlashSaleDetailClient: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.05, duration: 0.4 }}
                     viewport={{ once: true }}
-                    className="bg-white rounded-3xl shadow-md hover:shadow-2xl border border-gray-100 overflow-hidden hover:-translate-y-2 transition-all duration-300 group"
+                    className="bg-white rounded-3xl shadow-lg hover:shadow-2xl border border-gray-100 overflow-hidden hover:-translate-y-2 transition-all duration-300 group"
                   >
-                    {/* ✅ Link sang trang ProductDetail */}
                     <Link to={`/client/flash-sale/product/${p.id}`}>
                       <div className="relative w-full h-64 overflow-hidden">
                         <img
@@ -154,8 +143,8 @@ const FlashSaleDetailClient: React.FC = () => {
                           alt={p.name}
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
-                        <span className="absolute top-3 left-3 bg-gradient-to-r from-pink-500 to-indigo-500 text-white text-xs px-3 py-1 rounded-full shadow-md font-semibold">
-                          -{item.discountPercent}%
+                        <span className="absolute top-3 left-3 bg-gradient-to-r from-pink-500 to-indigo-500 text-white text-xs px-3 py-1 rounded-full shadow-md font-semibold flex items-center gap-1">
+                          ⚡ -{item.discountPercent}%
                         </span>
                       </div>
 
@@ -178,7 +167,7 @@ const FlashSaleDetailClient: React.FC = () => {
                           <span>ID: {p.id}</span>
                         </div>
 
-                        <button className="w-full bg-gradient-to-r from-pink-500 to-indigo-500 text-white py-2.5 rounded-lg font-medium shadow-sm hover:opacity-90 transition">
+                        <button className="w-full bg-gradient-to-r from-pink-500 to-indigo-500 text-white py-2.5 rounded-lg font-medium shadow-md hover:opacity-90 transition">
                           Xem chi tiết
                         </button>
                       </div>
@@ -191,7 +180,6 @@ const FlashSaleDetailClient: React.FC = () => {
         </section>
       </main>
 
-      {/* 🦶 Footer */}
       <Footer />
     </div>
   );

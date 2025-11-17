@@ -16,7 +16,6 @@ export default function BannerEdit() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // 🔹 Lấy dữ liệu banner khi mở trang
   useEffect(() => {
     const fetchBanner = async () => {
       try {
@@ -26,15 +25,11 @@ export default function BannerEdit() {
           },
         });
 
-        if (!res.ok) {
-          throw new Error("Không thể tải thông tin banner!");
-        }
+        if (!res.ok) throw new Error("Không thể tải thông tin banner!");
 
         const data = await res.json();
         setBanner(data);
-        if (data.imageUrl) {
-          setPreview(`http://localhost:8080${data.imageUrl}`);
-        }
+        if (data.imageUrl) setPreview(`http://localhost:8080${data.imageUrl}`);
       } catch (err: any) {
         setError(err.message);
       } finally {
@@ -45,7 +40,6 @@ export default function BannerEdit() {
     fetchBanner();
   }, [id]);
 
-  // 🔹 Xử lý chọn ảnh mới
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -54,7 +48,6 @@ export default function BannerEdit() {
     }
   };
 
-  // 🔹 Gửi cập nhật lên server
   const update = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -85,16 +78,19 @@ export default function BannerEdit() {
     }
   };
 
-  if (loading) return <p>⏳ Đang tải dữ liệu banner...</p>;
-  if (error) return <p className="text-red-500">{error}</p>;
+  if (loading)
+    return <p className="text-gray-400 text-center mt-6">⏳ Đang tải dữ liệu banner...</p>;
+  if (error) return <p className="text-red-500 text-center mt-6">{error}</p>;
 
   return (
-    <div className="max-w-2xl mx-auto bg-slate-900 p-6 rounded-xl shadow-lg text-white">
-      <h1 className="text-3xl font-bold mb-6 text-center">✏️ Sửa Banner</h1>
+    <div className="max-w-3xl mx-auto bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 p-8 rounded-3xl shadow-2xl text-white mt-10">
+      <h1 className="text-4xl font-extrabold mb-6 text-center text-pink-400">
+        ✏️ Sửa Banner Tường Luxury
+      </h1>
 
-      <form onSubmit={update} className="space-y-4">
+      <form onSubmit={update} className="space-y-6">
         <div>
-          <label className="block mb-1">Tiêu đề</label>
+          <label className="block mb-1 font-semibold">Tiêu đề</label>
           <input
             className="input w-full"
             value={banner.title || ""}
@@ -104,7 +100,7 @@ export default function BannerEdit() {
         </div>
 
         <div>
-          <label className="block mb-1">Liên kết (URL)</label>
+          <label className="block mb-1 font-semibold">Liên kết (URL)</label>
           <input
             className="input w-full"
             value={banner.link || ""}
@@ -113,7 +109,7 @@ export default function BannerEdit() {
         </div>
 
         <div>
-          <label className="block mb-1">Trạng thái</label>
+          <label className="block mb-1 font-semibold">Trạng thái</label>
           <select
             className="input w-full"
             value={banner.active ? "true" : "false"}
@@ -127,12 +123,12 @@ export default function BannerEdit() {
         </div>
 
         <div>
-          <label className="block mb-1">Ảnh Banner</label>
-          <div className="flex gap-4 items-center">
-            <div className="w-28 h-28 bg-slate-800 border border-slate-700 rounded-md overflow-hidden">
+          <label className="block mb-1 font-semibold">Ảnh Banner</label>
+          <div className="flex gap-6 items-center">
+            <div className="w-36 h-36 bg-gray-800 border-2 border-pink-400 rounded-2xl overflow-hidden shadow-lg">
               <img
                 src={preview || "/no-image.png"}
-                className="object-cover w-full h-full"
+                className="object-cover w-full h-full transition-transform hover:scale-105"
               />
             </div>
             <input
@@ -146,7 +142,7 @@ export default function BannerEdit() {
 
         <button
           type="submit"
-          className="btn btn-primary w-full hover:scale-105 transition-transform duration-150"
+          className="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-yellow-400 text-black font-bold hover:opacity-90 transition-transform duration-150 hover:scale-105"
         >
           💾 Lưu thay đổi
         </button>

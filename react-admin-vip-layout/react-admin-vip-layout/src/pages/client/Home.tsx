@@ -3,12 +3,12 @@ import Header from "../../components/cilent/Header";
 import BannerCarousel from "../../components/cilent/BannerCarousel";
 import ProductGrid from "../../components/cilent/ProductGrid";
 import Footer from "../../components/cilent/Footer";
-import CategorySection from "../../components/cilent/CategorySection"; // ✅ thêm
+import CategorySection from "../../components/cilent/CategorySection";
 import { motion } from "framer-motion";
 
 const Home: React.FC = () => {
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-white via-slate-50 to-indigo-50">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-yellow-50 via-pink-50 to-white font-serif">
       {/* 🔹 Header cố định */}
       <Header />
 
@@ -27,14 +27,14 @@ const Home: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-500 to-pink-500">
-            Mua sắm{" "}
-            <span className="underline decoration-pink-400">đẳng cấp</span> cùng{" "}
-            <span className="text-indigo-600">VIP Shop ✨</span>
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-400 to-white">
+            Mua sắm <span className="underline decoration-pink-400">đẳng cấp</span> cùng{" "}
+            <span className="text-yellow-500">Tường Luxury ✨</span>
           </h1>
-          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
-            Trải nghiệm mua sắm tiện lợi, giá tốt và phong cách với các sản phẩm
-            chính hãng, khuyến mãi siêu hấp dẫn mỗi ngày.
+
+          <p className="text-gray-700 text-lg max-w-2xl mx-auto">
+            Trải nghiệm mua sắm tiện lợi, giá tốt và phong cách với các sản phẩm chính hãng,
+            khuyến mãi siêu hấp dẫn mỗi ngày.
           </p>
         </motion.section>
 
@@ -46,9 +46,8 @@ const Home: React.FC = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <CategorySection /> {/* ✅ thêm phần danh mục */}
+          <CategorySection />
         </motion.section>
-
 
         {/* 🛍️ Danh sách sản phẩm nổi bật */}
         <motion.section
@@ -59,12 +58,10 @@ const Home: React.FC = () => {
           viewport={{ once: true }}
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-3xl font-bold text-slate-800">
-              🏆 Sản phẩm nổi bật
-            </h2>
+            <h2 className="text-3xl font-bold text-gray-800">🏆 Sản phẩm nổi bật</h2>
             <a
               href="#"
-              className="text-indigo-600 hover:text-pink-500 font-semibold transition-colors"
+              className="text-yellow-500 hover:text-pink-500 font-semibold transition-colors"
             >
               Xem tất cả →
             </a>
@@ -72,16 +69,16 @@ const Home: React.FC = () => {
           <ProductGrid />
         </motion.section>
 
-        {/* 💎 Ưu điểm VIP */}
+        {/* 💎 Ưu điểm Luxury */}
         <motion.section
-          className="bg-gradient-to-r from-indigo-600 via-purple-500 to-pink-500 text-white py-14 mt-10"
+          className="bg-gradient-to-r from-yellow-400 via-pink-400 to-white text-gray-800 py-14 mt-10"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
         >
           <div className="container mx-auto px-6 text-center">
-            <h2 className="text-3xl font-bold mb-6">Vì sao chọn VIP Shop?</h2>
+            <h2 className="text-3xl font-bold mb-6">Vì sao chọn Tường Luxury?</h2>
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 {
@@ -102,12 +99,12 @@ const Home: React.FC = () => {
               ].map((item, i) => (
                 <motion.div
                   key={i}
-                  whileHover={{ scale: 1.05 }}
-                  className="bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 shadow-lg"
+                  whileHover={{ scale: 1.05, boxShadow: "0 0 25px rgba(255,215,0,0.5)" }}
+                  className="bg-white/20 backdrop-blur-md rounded-xl p-6 border border-white/30 shadow-lg"
                 >
                   <div className="text-5xl mb-3">{item.icon}</div>
                   <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                  <p className="text-white/80">{item.desc}</p>
+                  <p className="text-gray-800/80">{item.desc}</p>
                 </motion.div>
               ))}
             </div>

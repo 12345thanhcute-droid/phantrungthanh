@@ -6,32 +6,34 @@ export default function Header({ onToggleSidebar }: { onToggleSidebar: () => voi
   const logout = useAppStore((s) => s.logout);
 
   return (
-    <header className="sticky top-0 z-30 backdrop-blur bg-slate-900/60 border-b border-slate-800">
+    <header className="sticky top-0 z-30 backdrop-blur bg-pink-50/70 border-b border-pink-200 shadow-sm">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        
         <div className="flex items-center gap-3">
-          {/* Nút toggle sidebar khi ở mobile */}
+          {/* Mobile sidebar toggle */}
           <button
-            className="md:hidden sidebar-link"
+            className="md:hidden text-pink-600"
             onClick={onToggleSidebar}
             aria-label="Toggle Sidebar"
           >
-            <Menu size={20} />
+            <Menu size={22} />
           </button>
 
-          {/* Logo / tiêu đề */}
-          <div className="text-xl font-extrabold select-none">
-            <span className="bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
-              Xe Máy Admin
+          {/* Logo / title */}
+          <div className="text-xl font-extrabold select-none tracking-wide">
+            <span className="bg-gradient-to-r from-pink-500 to-rose-400 bg-clip-text text-transparent">
+              Tường Luxury
             </span>
           </div>
         </div>
 
-        {/* Nút đăng xuất */}
+        {/* Logout button */}
         <button
           onClick={logout}
-          className="btn btn-danger flex items-center gap-2"
+          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-pink-500 hover:bg-pink-600 text-white transition-all shadow-sm"
         >
-          <LogOut size={18} /> Đăng xuất
+          <LogOut size={18} />
+          Đăng xuất
         </button>
       </div>
     </header>

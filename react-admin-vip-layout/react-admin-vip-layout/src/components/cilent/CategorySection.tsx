@@ -18,12 +18,9 @@ const CategorySection: React.FC = () => {
   useEffect(() => {
     (async () => {
       try {
-        const res = await axios.get(`${API_BASE_URL}/categories`, {
-          withCredentials: false,
-          headers: { Authorization: undefined },
-        });
+        const res = await axios.get(`${API_BASE_URL}/categories`);
         setCategories(res.data);
-      } catch (e: any) {
+      } catch (e) {
         setError("Không thể tải danh mục sản phẩm");
       } finally {
         setLoading(false);
@@ -32,40 +29,43 @@ const CategorySection: React.FC = () => {
   }, []);
 
   return (
-    <section className="py-16 bg-gradient-to-b from-indigo-50 via-white to-pink-50">
+    <section className="py-20 bg-gradient-to-b from-black via-neutral-900 to-black">
       <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-extrabold text-gray-800">
-            🛍️ Danh Mục Nổi Bật
+
+        {/* Title */}
+        <div className="flex items-center justify-between mb-10">
+          <h2 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-yellow-500 drop-shadow">
+            👑 Tường Luxury — Danh Mục Thời Trang
           </h2>
-          <span className="text-sm text-gray-500 hidden sm:block">
+
+          <span className="text-sm text-gray-300 hidden sm:block">
             Vuốt ngang để xem thêm →
           </span>
         </div>
 
         {/* Loading */}
         {loading && (
-          <div className="flex justify-center items-center h-32 text-gray-500">
+          <div className="flex justify-center items-center h-32 text-gray-400">
             Đang tải danh mục...
           </div>
         )}
 
         {/* Error */}
         {!loading && error && (
-          <div className="text-red-600 bg-red-50 border border-red-200 py-3 rounded-lg">
+          <div className="text-red-500 bg-red-50 border border-red-200 py-3 rounded-lg">
             {error}
           </div>
         )}
 
         {/* Empty */}
         {!loading && !error && categories.length === 0 && (
-          <p className="text-gray-500">Chưa có danh mục nào.</p>
+          <p className="text-gray-400">Chưa có danh mục nào.</p>
         )}
 
-        {/* Category Slider */}
+        {/* Category List */}
         {!loading && !error && categories.length > 0 && (
           <motion.div
-            className="flex gap-4 overflow-x-auto pb-3 hide-scrollbar"
+            className="flex gap-6 overflow-x-auto pb-3 hide-scrollbar"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ duration: 0.8 }}
@@ -76,21 +76,28 @@ const CategorySection: React.FC = () => {
                 key={cat.id}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.05 }}
+                transition={{ delay: idx * 0.06 }}
                 viewport={{ once: true }}
               >
                 <Link
                   to={`/client/category/${cat.id}`}
-                  className="flex flex-col justify-center items-center bg-white border border-gray-200 rounded-xl px-6 py-4 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all min-w-[150px]"
+                  className="min-w-[170px] bg-neutral-900 border border-neutral-700 rounded-2xl px-6 py-5 
+                  shadow-[0_0_15px_rgba(255,215,0,0.15)] hover:shadow-[0_0_25px_rgba(255,215,0,0.35)]
+                  hover:-translate-y-2 transition-all flex flex-col items-center text-center"
                 >
-                  <div className="text-indigo-600 text-2xl font-bold mb-2">
+                  {/* Icon gold từ chữ cái */}
+                  <div className="w-14 h-14 flex items-center justify-center rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 text-black text-2xl font-extrabold shadow-lg mb-3">
                     {cat.name.charAt(0).toUpperCase()}
                   </div>
-                  <h3 className="font-semibold text-gray-800 text-sm sm:text-base mb-1 text-center">
+
+                  {/* Category name */}
+                  <h3 className="font-semibold text-yellow-300 text-lg mb-1 tracking-wide">
                     {cat.name}
                   </h3>
+
+                  {/* Description */}
                   {cat.description && (
-                    <p className="text-xs text-gray-500 text-center line-clamp-2">
+                    <p className="text-sm text-gray-400 line-clamp-2">
                       {cat.description}
                     </p>
                   )}

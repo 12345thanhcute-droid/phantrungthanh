@@ -47,17 +47,17 @@ export default function CartItemAdd() {
   };
 
   return (
-    <div className="max-w-lg mx-auto bg-slate-900 text-white p-6 rounded-lg">
-      <h1 className="text-2xl font-bold mb-4 text-center">
+    <div className="max-w-lg mx-auto mt-8 bg-gray-900 text-white p-8 rounded-3xl shadow-2xl">
+      <h1 className="text-3xl font-extrabold mb-6 text-center text-pink-400">
         ➕ Thêm sản phẩm vào giỏ
       </h1>
-      {error && <p className="text-red-500 mb-3">{error}</p>}
+      {error && <p className="text-red-500 mb-4 text-center">{error}</p>}
 
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="space-y-6">
         <div>
-          <label className="block mb-1">Sản phẩm</label>
+          <label className="block mb-2 font-medium">Sản phẩm</label>
           <select
-            className="input w-full"
+            className="input w-full bg-gray-800 text-white border border-gray-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             value={productId}
             onChange={(e) => setProductId(Number(e.target.value))}
             required
@@ -70,22 +70,30 @@ export default function CartItemAdd() {
             ))}
           </select>
         </div>
+
         <div>
-          <label className="block mb-1">Số lượng</label>
+          <label className="block mb-2 font-medium">Số lượng</label>
           <input
             type="number"
-            className="input w-full"
+            className="input w-full bg-gray-800 text-white border border-gray-700 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500"
             value={quantity}
             onChange={(e) => setQuantity(Number(e.target.value))}
             min={1}
             required
           />
         </div>
-        <div className="flex justify-between gap-3">
-          <Link to={`/admin/carts/${id}`} className="btn btn-secondary flex-1">
+
+        <div className="flex justify-between gap-4">
+          <Link
+            to={`/admin/carts/${id}`}
+            className="flex-1 px-4 py-2 bg-gray-700 rounded-xl font-semibold text-white text-center hover:bg-gray-600 transition"
+          >
             ← Quay lại
           </Link>
-          <button type="submit" className="btn btn-primary flex-1">
+          <button
+            type="submit"
+            className="flex-1 px-4 py-2 bg-gradient-to-r from-pink-500 to-indigo-500 rounded-xl font-bold hover:scale-105 transition transform text-black"
+          >
             💾 Lưu
           </button>
         </div>

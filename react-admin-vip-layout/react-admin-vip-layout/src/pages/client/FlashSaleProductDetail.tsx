@@ -16,7 +16,29 @@ interface Product {
   isFlashSale?: boolean;
   img?: string;
   imageUrl?: string;
+  flashEndTime?: string;
 }
+
+const pad = (n: number) => String(n).padStart(2, "0");
+const formatTimeLeft = (ms: number) => {
+  if (ms <= 0) return "00:00:00";
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  return `${pad(h)}:${pad(m)}:${pad(ss)}`;
+};
+
+const useCountdown = (end?: string) => {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  if (!end) return "00:00:00";
+  const left = Math.max(0, new Date(end).getTime() - now);
+  return formatTimeLeft(left);
+};
 
 const FlashSaleProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -24,6 +46,7 @@ const FlashSaleProductDetail: React.FC = () => {
   const [product, setProduct] = useState<Product | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(1);
 
   const getImageUrl = (p: Product) => {
     const path = p.img || p.imageUrl;
@@ -32,7 +55,8 @@ const FlashSaleProductDetail: React.FC = () => {
     return `http://localhost:8080${path}`;
   };
 
-  // 🧭 Lấy chi tiết sản phẩm Flash Sale
+  const countdown = useCountdown(product?.flashEndTime);
+
   useEffect(() => {
     if (!id) return;
     (async () => {
@@ -48,7 +72,6 @@ const FlashSaleProductDetail: React.FC = () => {
     })();
   }, [id]);
 
-  // 💳 Xử lý mua ngay (chuyển qua Checkout)
   const handleBuyNow = () => {
     if (!product) return;
     const token = localStorage.getItem("token");
@@ -58,7 +81,6 @@ const FlashSaleProductDetail: React.FC = () => {
       return;
     }
 
-    // ✅ Gửi dữ liệu sản phẩm sang trang Checkout
     navigate("/client/checkout", {
       state: {
         buyNow: true,
@@ -70,6 +92,7 @@ const FlashSaleProductDetail: React.FC = () => {
           discountPercent: product.discountPercent,
           isFlashSale: product.isFlashSale,
           img: product.img,
+          quantity,
         },
       },
     });
@@ -113,9 +136,11 @@ const FlashSaleProductDetail: React.FC = () => {
             ⚡ Flash Sale Sốc: {product.name}
           </h1>
           <p className="text-white/80 text-lg max-w-2xl mx-auto leading-relaxed">
-            Nhanh tay mua ngay sản phẩm đang giảm giá hấp dẫn – chỉ trong thời
-            gian giới hạn!
+            Nhanh tay mua ngay sản phẩm đang giảm giá hấp dẫn – chỉ trong thời gian giới hạn!
           </p>
+          <span className="mt-3 inline-block bg-black/30 px-4 py-2 rounded-full text-xl font-mono">
+            ⏰ Còn {countdown} nữa
+          </span>
         </motion.div>
       </section>
 
@@ -157,14 +182,33 @@ const FlashSaleProductDetail: React.FC = () => {
           </div>
 
           <p className="text-gray-600 text-lg leading-relaxed max-w-lg">
-            {product.description ||
-              "Sản phẩm chất lượng cao, thiết kế sang trọng và giảm giá cực sốc trong thời gian ngắn."}
+            {product.description || "Sản phẩm chất lượng cao, thiết kế sang trọng và giảm giá cực sốc."}
           </p>
+
+          {/* Chọn số lượng */}
+          <div className="flex items-center gap-4 mt-2">
+            <span className="font-semibold">Số lượng:</span>
+            <div className="flex items-center border rounded-xl overflow-hidden w-max">
+              <button
+                onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 transition"
+              >
+                -
+              </button>
+              <span className="px-6 py-2 border-x">{quantity}</span>
+              <button
+                onClick={() => setQuantity(quantity + 1)}
+                className="px-4 py-2 bg-gray-100 hover:bg-gray-200 transition"
+              >
+                +
+              </button>
+            </div>
+          </div>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
             <button
               onClick={handleBuyNow}
-              className="flex-1 bg-gradient-to-r from-pink-600 via-red-500 to-orange-500 text-white py-4 rounded-xl font-semibold text-lg shadow-md hover:shadow-xl hover:opacity-90 transition-all duration-300"
+              className="flex-1 bg-gradient-to-r from-pink-600 via-red-500 to-orange-500 text-white py-4 rounded-xl font-semibold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-transform duration-300 animate-pulse"
             >
               💳 Mua ngay
             </button>

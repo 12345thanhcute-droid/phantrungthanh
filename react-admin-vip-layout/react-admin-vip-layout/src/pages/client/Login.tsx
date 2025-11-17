@@ -48,21 +48,21 @@ const ClientLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-500 to-pink-500 relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-yellow-400 via-pink-400 to-white relative overflow-hidden">
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="bg-white/10 backdrop-blur-xl shadow-2xl rounded-2xl border border-white/20 w-full max-w-md p-8 z-10"
+        className="bg-gradient-to-tr from-yellow-200/20 via-pink-200/20 to-white/20 backdrop-blur-xl shadow-2xl rounded-3xl border border-white/20 w-full max-w-md p-10 z-10"
       >
         <h2 className="text-3xl font-bold text-center mb-6 text-white drop-shadow-md">
-          💫 Đăng nhập người dùng
+          💫 Đăng nhập VIP
         </h2>
 
         {message && (
           <p
             className={`text-center text-sm mb-4 ${
-              success ? "text-green-300" : "text-red-300"
+              success ? "text-yellow-200" : "text-pink-300"
             }`}
           >
             {message}
@@ -75,10 +75,10 @@ const ClientLogin: React.FC = () => {
               type="text"
               placeholder="Tên đăng nhập"
               {...register("username")}
-              className="w-full bg-white/20 text-white placeholder-gray-200 border border-white/30 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-300 outline-none"
+              className="w-full bg-white/20 text-white placeholder-yellow-100 border border-yellow-300/50 rounded-xl px-4 py-3 focus:ring-2 focus:ring-yellow-300 outline-none transition"
             />
             {errors.username && (
-              <p className="text-red-300 text-sm mt-1">{errors.username.message}</p>
+              <p className="text-pink-300 text-sm mt-1">{errors.username.message}</p>
             )}
           </div>
 
@@ -87,17 +87,17 @@ const ClientLogin: React.FC = () => {
               type="password"
               placeholder="Mật khẩu"
               {...register("password")}
-              className="w-full bg-white/20 text-white placeholder-gray-200 border border-white/30 rounded-lg px-4 py-2 focus:ring-2 focus:ring-indigo-300 outline-none"
+              className="w-full bg-white/20 text-white placeholder-yellow-100 border border-yellow-300/50 rounded-xl px-4 py-3 focus:ring-2 focus:ring-yellow-300 outline-none transition"
             />
             {errors.password && (
-              <p className="text-red-300 text-sm mt-1">{errors.password.message}</p>
+              <p className="text-pink-300 text-sm mt-1">{errors.password.message}</p>
             )}
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full bg-gradient-to-r from-indigo-500 to-pink-500 py-2 rounded-lg text-white font-semibold hover:from-indigo-600 hover:to-pink-600 transition-all"
+            className="w-full bg-gradient-to-r from-yellow-400 via-pink-400 to-white py-3 rounded-xl text-white font-semibold hover:scale-105 hover:shadow-xl transition-transform duration-300"
           >
             {isSubmitting ? "Đang xử lý..." : "Đăng nhập"}
           </button>
@@ -107,7 +107,7 @@ const ClientLogin: React.FC = () => {
           Chưa có tài khoản?{" "}
           <Link
             to="/client/register"
-            className="text-yellow-300 hover:underline font-semibold"
+            className="text-yellow-200 hover:underline font-semibold"
           >
             Đăng ký ngay
           </Link>

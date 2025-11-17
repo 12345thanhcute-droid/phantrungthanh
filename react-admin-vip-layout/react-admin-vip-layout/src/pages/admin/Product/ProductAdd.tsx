@@ -33,7 +33,7 @@ export default function ProductAdd() {
     fetchCategories();
   }, []);
 
-  // 🔹 Xử lý chọn ảnh (có preview)
+  // 🔹 Xử lý chọn ảnh (preview)
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -74,21 +74,20 @@ export default function ProductAdd() {
     }
   };
 
-  // 🔹 Giao diện
   return (
-    <div className="max-w-2xl mx-auto bg-slate-900 p-6 rounded-xl shadow-lg text-white">
-      <h1 className="text-3xl font-bold mb-6 text-center">
-        ➕ Thêm sản phẩm mới
+    <div className="max-w-3xl mx-auto bg-gradient-to-br from-gray-900 via-gray-800 to-gray-950 text-white p-8 rounded-2xl shadow-2xl mt-10">
+      <h1 className="text-4xl font-extrabold mb-8 text-center text-pink-400">
+        ➕ Thêm sản phẩm mới - Tường Luxury
       </h1>
 
-      {error && <p className="text-red-500 text-center mb-4">{error}</p>}
+      {error && <p className="text-red-500 text-center mb-6">{error}</p>}
 
-      <form onSubmit={submit} className="space-y-4">
+      <form onSubmit={submit} className="space-y-6">
         {/* Tên sản phẩm */}
         <div>
-          <label className="block mb-1">Tên sản phẩm</label>
+          <label className="block mb-2 text-lg font-semibold">Tên sản phẩm</label>
           <input
-            className="input w-full"
+            className="w-full p-3 rounded-xl bg-gray-800 border border-gray-600 focus:border-pink-400 transition"
             placeholder="Nhập tên sản phẩm"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -98,44 +97,44 @@ export default function ProductAdd() {
 
         {/* Mô tả */}
         <div>
-          <label className="block mb-1">Mô tả</label>
+          <label className="block mb-2 text-lg font-semibold">Mô tả</label>
           <textarea
-            className="input w-full h-24"
+            className="w-full p-3 rounded-xl bg-gray-800 border border-gray-600 focus:border-pink-400 h-28 transition"
             placeholder="Nhập mô tả sản phẩm"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
           />
         </div>
 
-        {/* Giá */}
-        <div>
-          <label className="block mb-1">Giá (₫)</label>
-          <input
-            type="number"
-            className="input w-full"
-            value={price}
-            onChange={(e) => setPrice(Number(e.target.value))}
-            required
-          />
-        </div>
-
-        {/* Số lượng */}
-        <div>
-          <label className="block mb-1">Số lượng</label>
-          <input
-            type="number"
-            className="input w-full"
-            value={quantity}
-            onChange={(e) => setQuantity(Number(e.target.value))}
-            required
-          />
+        {/* Giá & Số lượng */}
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="block mb-2 text-lg font-semibold">Giá (₫)</label>
+            <input
+              type="number"
+              className="w-full p-3 rounded-xl bg-gray-800 border border-gray-600 focus:border-pink-400 transition"
+              value={price}
+              onChange={(e) => setPrice(Number(e.target.value))}
+              required
+            />
+          </div>
+          <div>
+            <label className="block mb-2 text-lg font-semibold">Số lượng</label>
+            <input
+              type="number"
+              className="w-full p-3 rounded-xl bg-gray-800 border border-gray-600 focus:border-pink-400 transition"
+              value={quantity}
+              onChange={(e) => setQuantity(Number(e.target.value))}
+              required
+            />
+          </div>
         </div>
 
         {/* Danh mục */}
         <div>
-          <label className="block mb-1">Danh mục</label>
+          <label className="block mb-2 text-lg font-semibold">Danh mục</label>
           <select
-            className="input w-full"
+            className="w-full p-3 rounded-xl bg-gray-800 border border-gray-600 focus:border-pink-400 transition"
             value={categoryId}
             onChange={(e) => setCategoryId(Number(e.target.value))}
             required
@@ -151,9 +150,9 @@ export default function ProductAdd() {
 
         {/* Ảnh sản phẩm */}
         <div>
-          <label className="block mb-2">Ảnh sản phẩm</label>
-          <div className="flex items-center gap-4">
-            <div className="w-28 h-28 border border-slate-700 rounded-md overflow-hidden bg-slate-800 flex justify-center items-center">
+          <label className="block mb-2 text-lg font-semibold">Ảnh sản phẩm</label>
+          <div className="flex items-center gap-5">
+            <div className="w-32 h-32 border border-gray-600 rounded-xl overflow-hidden bg-gray-800 flex justify-center items-center">
               <img
                 src={preview || "/no-image.png"}
                 alt="preview"
@@ -164,7 +163,7 @@ export default function ProductAdd() {
               type="file"
               accept="image/*"
               onChange={handleImageChange}
-              className="input flex-1"
+              className="flex-1 p-2 rounded-xl bg-gray-800 border border-gray-600 cursor-pointer"
             />
           </div>
         </div>
@@ -173,7 +172,7 @@ export default function ProductAdd() {
         <button
           type="submit"
           disabled={loading}
-          className="btn btn-primary w-full hover:scale-105 transition-transform duration-150 disabled:opacity-70"
+          className="w-full p-4 bg-pink-500 hover:bg-pink-600 font-bold rounded-2xl shadow-lg transition-transform hover:scale-105 disabled:opacity-70"
         >
           {loading ? "⏳ Đang lưu..." : "💾 Lưu sản phẩm"}
         </button>
